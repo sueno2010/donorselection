@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Bean Donor Selection Tracking Sheet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9f7fc;
+    color: #333;
+    padding: 32px 24px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5b21b6;
+    line-height: 1.2;
+  }
+  h1 .cn {
+    font-size: 16px;
+    font-weight: 600;
+    color: #7c3aed;
+    display: block;
+    margin-top: 2px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #9b87b8;
+    margin-bottom: 6px;
+  }
+  .subtitle .cn {
+    font-size: 12px;
+    color: #b39ddb;
+    display: block;
+  }
+  .subtitle-wrap {
+    margin-bottom: 28px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(124,58,237,0.10);
+  }
+  thead tr {
+    background: #7c3aed;
+    color: #fff;
+  }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+  }
+  thead th .cn {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 1px;
+  }
+  tbody tr { border-bottom: 1px solid #f0ebfa; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #faf7ff; }
+  tbody td {
+    padding: 0;
+    vertical-align: middle;
+  }
+  tbody td input, tbody td textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #333;
+    font-family: inherit;
+    outline: none;
+    resize: none;
+  }
+  tbody td input:focus, tbody td textarea:focus {
+    background: #f3eeff;
+  }
+  tbody td textarea { min-height: 42px; line-height: 1.5; }
+  .col-num { width: 46px; text-align: center; color: #c4b5e8; font-size: 13px; padding: 12px 8px; }
+
+  .status-cell { padding: 8px 10px; }
+  .status-select {
+    border: 1.5px solid #e0d6f5;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+    font-weight: 600;
+  }
+  .status-select:focus { border-color: #7c3aed; }
+  .status-select.selected-for-review { background: #ede9fe; color: #5b21b6; border-color: #a78bfa; }
+  .status-select.not-selected        { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+  .status-select.pending             { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+  .status-select.shortlisted         { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+
+  .add-row-btn {
+    margin-top: 14px;
+    padding: 9px 20px;
+    background: #7c3aed;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .add-row-btn:hover { background: #6d28d9; }
+  .add-row-btn .cn { font-size: 11px; opacity: 0.85; }
+
+  .delete-btn {
+    background: none;
+    border: none;
+    color: #d8c8f5;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 12px 14px;
+    line-height: 1;
+  }
+  .delete-btn:hover { color: #e74c3c; }
+
+  .actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+  }
+  .print-btn {
+    padding: 9px 20px;
+    background: #fff;
+    color: #7c3aed;
+    border: 1.5px solid #c4b5e8;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .print-btn:hover { background: #f3eeff; }
+  .print-btn .cn { font-size: 11px; opacity: 0.8; }
+  .count { font-size: 13px; color: #b39ddb; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .add-row-btn, .delete-btn, .print-btn, .actions-bar { display: none; }
+    table { box-shadow: none; }
+    tbody td input, tbody td textarea { padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="brand">
+      <h1>
+        Little Bean Donor Selection Tracking Sheet
+        <span class="cn">小豆子捐精者筛选追踪表</span>
+      </h1>
+    </div>
+  </div>
+
+  <div class="subtitle-wrap">
+    <p class="subtitle">
+      A record of reviewed donors, their status, and reasons for non-selection. Click any cell to edit.
+      <span class="cn">已审查捐精者记录、状态及未选原因。点击任意格即可编辑。</span>
+    </p>
+  </div>
+
+  <table id="reviewTable">
+    <thead>
+      <tr>
+        <th style="width:46px;"># </th>
+        <th style="width:190px;">Sperm Bank Name <span class="cn">精子库名称</span></th>
+        <th style="width:120px;">Donor ID <span class="cn">捐精者编号</span></th>
+        <th style="width:170px;">Status <span class="cn">状态</span></th>
+        <th>Reason Not Selected <span class="cn">未选原因</span></th>
+        <th style="width:40px;"></th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+    </tbody>
+  </table>
+
+  <div class="actions-bar">
+    <button class="add-row-btn" onclick="addRow()">+ Add Row <span class="cn">添加行</span></button>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="count" id="rowCount"></span>
+      <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF <span class="cn">打印 / 保存为PDF</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let rowCount = 0;
+
+  const statusOptions = [
+    { value: 'pending',             label: '⏳ Pending Review 待审查',        cls: 'pending' },
+    { value: 'selected-for-review', label: '✅ Selected for Client 已推荐客户', cls: 'selected-for-review' },
+    { value: 'shortlisted',         label: '⭐ Shortlisted 入围候选',          cls: 'shortlisted' },
+    { value: 'not-selected',        label: '✕ Not Selected 未选中',           cls: 'not-selected' },
+  ];
+
+  function buildStatusSelect() {
+    const opts = statusOptions.map(o =>
+      `<option value="${o.value}">${o.label}</option>`
+    ).join('');
+    return `<select class="status-select pending" onchange="updateStatus(this)">${opts}</select>`;
+  }
+
+  function updateStatus(sel) {
+    sel.className = 'status-select';
+    const chosen = statusOptions.find(o => o.value === sel.value);
+    if (chosen) sel.classList.add(chosen.cls);
+  }
+
+  function addRow() {
+    rowCount++;
+    const tbody = document.getElementById('tableBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="col-num">${rowCount}</td>
+      <td><input type="text" placeholder="e.g. Cryos International" /></td>
+      <td><input type="text" placeholder="e.g. DK-1042" /></td>
+      <td class="status-cell">${buildStatusSelect()}</td>
+      <td><textarea rows="1" placeholder="e.g. CMV positive / CMV阳性" oninput="autoResize(this)"></textarea></td>
+      <td><button class="delete-btn" onclick="deleteRow(this)" title="Remove row">×</button></td>
+    `;
+    tbody.appendChild(tr);
+    updateCount();
+  }
+
+  function deleteRow(btn) {
+    btn.closest('tr').remove();
+    renumber();
+    updateCount();
+  }
+
+  function renumber() {
+    const rows = document.querySelectorAll('#tableBody tr');
+    rows.forEach((row, i) => {
+      row.querySelector('.col-num').textContent = i + 1;
+    });
+    rowCount = rows.length;
+  }
+
+  function updateCount() {
+    const n = document.querySelectorAll('#tableBody tr').length;
+    document.getElementById('rowCount').textContent =
+      n === 1 ? '1 donor reviewed · 已审查1位' : `${n} donors reviewed · 已审查${n}位`;
+  }
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  addRow(); addRow(); addRow();
+</script>
+</body>
+</html>
